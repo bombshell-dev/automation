@@ -8,6 +8,7 @@ Runs one or more `package.json` scripts in parallel using a matrix strategy. Use
 | --- | --- | --- | --- | --- |
 | `commands` | `string` | Yes | &mdash; | JSON array of script names, e.g. `'["lint","test","types"]'` |
 | `os` | `string` | No | `'["ubuntu-latest"]'` | JSON array of runner labels, e.g. `'["ubuntu-latest","windows-latest"]'` |
+| `fail-fast` | `boolean` | No | `false` | Cancel remaining matrix jobs when one fails |
 
 ## Secrets
 

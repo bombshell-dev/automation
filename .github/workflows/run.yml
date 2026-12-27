@@ -15,13 +15,22 @@ on:
           '["ubuntu-latest","windows-latest"]'
         default: '["ubuntu-latest"]'
         required: false
+      fail-fast:
+        type: 'boolean'
+        description: Cancel remaining matrix jobs when one fails
+        default: false
+        required: false
 
 permissions: {}
 
 jobs:
   run:
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     strategy:
+      fail-fast: ${{ inputs['fail-fast'] }}
       matrix:
         command: ${{ fromJson(inputs.commands) }}
         os: ${{ fromJson(inputs.os) }}
