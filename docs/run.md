@@ -7,6 +7,7 @@ Runs one or more `package.json` scripts in parallel using a matrix strategy. Use
 | Name | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `commands` | `string` | Yes | &mdash; | JSON array of script names, e.g. `'["lint","test","types"]'` |
+| `os` | `string` | No | `'["ubuntu-latest"]'` | JSON array of runner labels, e.g. `'["ubuntu-latest","windows-latest"]'` |
 
 ## Secrets
 
@@ -25,6 +26,7 @@ jobs:
     uses: bombshell-dev/automation/.github/workflows/run.yml@main
     with:
       commands: '["lint","test","types"]'
+      os: '["ubuntu-latest","windows-latest"]'
 ```
 
-Each command runs as a separate matrix job, so they execute in parallel.
+Each command runs on each OS as a separate matrix job, so they execute in parallel.

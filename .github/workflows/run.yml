@@ -8,15 +8,23 @@ on:
           A JSON array of package.json scripts, e.g.
           '["lint","test","types"]'
         required: true
+      os:
+        type: 'string'
+        description: |
+          A JSON array of runner labels, e.g.
+          '["ubuntu-latest","windows-latest"]'
+        default: '["ubuntu-latest"]'
+        required: false
 
 permissions: {}
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         command: ${{ fromJson(inputs.commands) }}
+        os: ${{ fromJson(inputs.os) }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
