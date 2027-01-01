@@ -17,7 +17,7 @@ on:
         required: false
     outputs:
       classification:
-        description: "The classification result: organic, mixed, or automation"
+        description: "The classification result: organic, mixed, automation, or insufficient-data"
         value: ${{ jobs.detect.outputs.classification }}
       score:
         description: "The raw score from @unveil/identity"
