@@ -15,8 +15,8 @@ importers:
         specifier: ^22.19.15
         version: 22.19.15
       '@unveil/identity':
-        specifier: ^1.6.0
-        version: 1.6.0
+        specifier: ^3.3.1
+        version: 3.3.1
 
 packages:
 
@@ -579,8 +579,8 @@ packages:
     resolution: {integrity: sha512-NcKdPiGjxxxdh7fLgRKTrn5hLntbt89NOodNaSrMChTfJwvLaDkgrRlnO7v5x+m7nQc87Qf1y7UoT1ZEZUBB4Q==}
     hasBin: true
 
-  '@unveil/identity@1.6.0':
-    resolution: {integrity: sha512-7myIgvmu82+a7f3C1rx7iBqOIhXNvKKUrA9+RrNg7U2pFKgnx6d/f/IMK83iKLGiBTR6/IaNZAUhh3L9cuQuvA==}
+  '@unveil/identity@3.3.1':
+    resolution: {integrity: sha512-pve3qHhHj437r1i6mpcl8gIKMLKK/D75i6QrQ4rZ3MGXDeeRbXLx8Qk4EkVJ0z7OIj3APN7ByWpr/OXClYpDLA==}
 
   '@vitest/expect@4.1.0':
     resolution: {integrity: sha512-EIxG7k4wlWweuCLG9Y5InKFwpMEOyrMb6ZJ1ihYu02LVj/bzUwn2VMU+13PinsjRW75XnITeFrQBMH5+dLvCDA==}
@@ -1533,7 +1533,7 @@ snapshots:
       '@typescript/native-preview-win32-arm64': 7.0.0-dev.20260307.1
       '@typescript/native-preview-win32-x64': 7.0.0-dev.20260307.1
 
-  '@unveil/identity@1.6.0': {}
+  '@unveil/identity@3.3.1': {}
 
   '@vitest/expect@4.1.0':
     dependencies:

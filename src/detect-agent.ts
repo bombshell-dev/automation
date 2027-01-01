@@ -1,4 +1,5 @@
-import { identify, getClassificationDetails } from "@unveil/identity";
+import { fromGitHub } from "@unveil/identity/providers/github";
+import { getClassificationDetails, report } from "@unveil/identity/report";
 import { setOutput } from "./utils";
 
 const jsonMode = process.argv.includes("--json");
@@ -25,9 +26,9 @@ if (!userRes.ok) {
 }
 const user = await userRes.json();
 
-// Fetch up to 2 pages of public events (200 max)
+// Fetch up to 3 pages of public events (300 max)
 const events = [];
-for (let page = 1; page <= 2; page++) {
+for (let page = 1; page <= 3; page++) {
 	const eventsRes = await fetch(
 		`https://api.github.com/users/${PR_AUTHOR}/events/public?per_page=100&page=${page}`,
 		{ headers },
@@ -38,12 +39,7 @@ for (let page = 1; page <= 2; page++) {
 	if (pageEvents.length < 100) break;
 }
 
-const { classification, score, flags } = identify({
-	accountName: PR_AUTHOR,
-	reposCount: user.public_repos,
-	createdAt: user.created_at,
-	events,
-});
+const { classification, score, flags } = report(fromGitHub({ user, events }));
 
 type AutomationListItem = {
   username: string;

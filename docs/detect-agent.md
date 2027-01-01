@@ -1,6 +1,6 @@
 # detect-agent
 
-Detects automated (bot/agent) PR authors using [`@unveil/identity`](https://www.npmx.dev/package/@unveil/identity) which powers [AgentScan](https://agentscan.tools/). Analyzes public GitHub activity to classify accounts as `organic`, `mixed`, or `automation`.
+Detects automated (bot/agent) PR authors using [`@unveil/identity`](https://www.npmx.dev/package/@unveil/identity) which powers [AgentScan](https://agentscan.tools/). Analyzes public GitHub activity to classify accounts as `organic`, `mixed`, `automation`, or `insufficient-data`.
 
 - `[bot]` accounts are labeled immediately without analysis
 - Organization members and collaborators are bypassed by default
@@ -18,7 +18,7 @@ Detects automated (bot/agent) PR authors using [`@unveil/identity`](https://www.
 
 | Name             | Description                                                       |
 | ---------------- | ----------------------------------------------------------------- |
-| `classification` | The classification result: `organic`, `mixed`, or `automation`    |
+| `classification` | The classification result: `organic`, `mixed`, `automation`, or `insufficient-data`    |
 | `score`          | The raw score from @unveil/identity                               |
 | `is_agent`       | Whether the PR author is classified as automated (`true`/`false`) |
 
